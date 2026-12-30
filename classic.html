@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Hub Quest (classic backup)</title>
+  <script src="https://cjrtnc.leaningtech.com/5.1/loader.js"></script>
+  <style>
+    body { margin: 0; padding: 16px; background: #1e2233; color: #fff; font-family: sans-serif; text-align: center; }
+    #game { width: 900px; height: 650px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <p id="status">Loading the game... the first time can take a minute. Use a computer with a keyboard.</p>
+  <div id="game"></div>
+  <script type="module">
+    const status = document.getElementById("status");
+    try {
+      // /files/ is kept by the browser, so the save and the Hall of Fame stay after a refresh
+      await cheerpjInit({ javaProperties: ["user.dir=/files/"] });
+      cheerpjCreateDisplay(900, 650, document.getElementById("game"));
+      // /app/ is the root of the web server, so add the folder this page is in
+      const folder = location.pathname.replace(/[^/]*$/, "");
+      status.textContent = "Arrows to walk, Enter to go into a building.";
+      await cheerpjRunJar("/app" + folder + "StudyHubQuest-classic.jar");
+    } catch (error) {
+      status.textContent = "Could not start the game: " + error;
+    }
+  </script>
+</body>
+</html>

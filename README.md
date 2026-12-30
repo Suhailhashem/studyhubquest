@@ -15,7 +15,9 @@ Open the project's [GitHub Pages site](https://suhailhashem.github.io/studyhubqu
 
 - [StudyHubQuest.jar](StudyHubQuest.jar) — packaged Java game.
 - [index.html](index.html) — web launcher using CheerpJ to run the JAR in the browser.
-- Browser-based storage keeps the save and Hall of Fame data between refreshes.
+- The Hall of Fame is stored in an embedded [H2](https://h2database.com) SQL database (Java 11 runtime). If H2 can't start, the game falls back to a text file.
+- Browser-based storage keeps the save and the database between refreshes.
+- [classic.html](classic.html) — backup launcher with the previous version (text-file Hall of Fame, Java 8).
 
 ## Repository purpose
 

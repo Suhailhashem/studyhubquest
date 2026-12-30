@@ -16,8 +16,8 @@
   <script type="module">
     const status = document.getElementById("status");
     try {
-      // /files/ is kept by the browser, so the save and the Hall of Fame stay after a refresh
-      await cheerpjInit({ javaProperties: ["user.dir=/files/"] });
+      // Java 11, because the H2 database needs it. /files/ is kept by the browser, so the save and the database stay after a refresh
+      await cheerpjInit({ version: 11, javaProperties: ["user.dir=/files/"] });
       cheerpjCreateDisplay(900, 650, document.getElementById("game"));
       // /app/ is the root of the web server, so add the folder this page is in
       const folder = location.pathname.replace(/[^/]*$/, "");
